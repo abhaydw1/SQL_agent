@@ -1,0 +1,12 @@
+# Core
+pandas>=2.0          # reading uploads, formatting results
+openpyxl>=3.1        # lets pandas read Excel (.xlsx) uploads
+sqlalchemy>=2.0      # reading table/column/key info from the database
+sqlglot>=25.0        # parsing SQL to check it is a safe SELECT
+pydantic>=2.0        # validating the model's JSON output
+requests>=2.31       # calling the local Ollama server
+
+# Serving
+fastapi>=0.110       # POST /query endpoint
+uvicorn>=0.29        # runs the FastAPI app
+streamlit>=1.35      # dashboard

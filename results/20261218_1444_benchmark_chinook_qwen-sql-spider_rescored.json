@@ -1,0 +1,1087 @@
+{
+  "model": "qwen-sql-spider",
+  "max_retries": 3,
+  "summary": {
+    "execution_accuracy": "23/30 (77%)",
+    "first_try_accuracy": "22/30 (73%)",
+    "first_attempt_error_rate": "1/30 (3%)",
+    "retry_recovery_rate": "1/1 (100%)",
+    "ran_but_wrong": "7/30 (23%)",
+    "no_answer": "0/30 (0%)",
+    "needed_tables_sent": "28/30 (93%)",
+    "latency_s": {
+      "mean": 6.7,
+      "median": 6.1,
+      "p90": 11.3
+    },
+    "by_category": {
+      "single_table": "9/10 (90%)",
+      "join": "7/10 (70%)",
+      "group_by": "7/10 (70%)"
+    },
+    "by_difficulty": {
+      "easy": "8/8 (100%)",
+      "medium": "10/14 (71%)",
+      "hard": "5/8 (62%)"
+    }
+  },
+  "questions": [
+    {
+      "id": "c_s01",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many tracks are in the store?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 6.82,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM track",
+      "pred_sql": "SELECT COUNT(*) FROM track LIMIT 50",
+      "gold_rows": [
+        [
+          3503
+        ]
+      ],
+      "pred_rows": [
+        [
+          3503
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_s02",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many customers live in Brazil?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 7.15,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM customer WHERE country = 'Brazil'",
+      "pred_sql": "SELECT COUNT(*) FROM customer WHERE country = 'Brazil' LIMIT 50",
+      "gold_rows": [
+        [
+          5
+        ]
+      ],
+      "pred_rows": [
+        [
+          5
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_s03",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "What is the total value of all invoices?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 6.91,
+      "tables_missing": [],
+      "gold_sql": "SELECT ROUND(SUM(total), 2) FROM invoice",
+      "pred_sql": "SELECT SUM(total) FROM invoice LIMIT 50",
+      "gold_rows": [
+        [
+          2328.6
+        ]
+      ],
+      "pred_rows": [
+        [
+          2328.600000000004
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_s04",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many invoices were issued in 2011?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 3.14,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM invoice WHERE invoicedate >= '2011-01-01' AND invoicedate < '2012-01-01'",
+      "pred_sql": "SELECT COUNT(*) FROM invoice WHERE invoicedate LIKE '2011%' LIMIT 50",
+      "gold_rows": [
+        [
+          83
+        ]
+      ],
+      "pred_rows": [
+        [
+          83
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_s05",
+      "category": "single_table",
+      "difficulty": "medium",
+      "question": "What is the average track length in minutes?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 3.06,
+      "tables_missing": [],
+      "gold_sql": "SELECT AVG(milliseconds) / 60000.0 FROM track",
+      "pred_sql": "SELECT AVG(milliseconds) / 60000 FROM track LIMIT 50",
+      "gold_rows": [
+        [
+          6.559986868398515
+        ]
+      ],
+      "pred_rows": [
+        [
+          6.559986868398515
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_s06",
+      "category": "single_table",
+      "difficulty": "medium",
+      "question": "What are the 3 longest tracks?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 2.85,
+      "tables_missing": [],
+      "gold_sql": "SELECT name, milliseconds FROM track ORDER BY milliseconds DESC LIMIT 3",
+      "pred_sql": "SELECT name FROM track ORDER BY milliseconds DESC LIMIT 3",
+      "gold_rows": [
+        [
+          "Occupation / Precipice",
+          5286953
+        ],
+        [
+          "Through a Looking Glass",
+          5088838
+        ],
+        [
+          "Greetings from Earth, Pt. 1",
+          2960293
+        ]
+      ],
+      "pred_rows": [
+        [
+          "Occupation / Precipice"
+        ],
+        [
+          "Through a Looking Glass"
+        ],
+        [
+          "Greetings from Earth, Pt. 1"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_s07",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "Which employees have the job title 'Sales Support Agent'? Give their first and last names.",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 11.11,
+      "tables_missing": [],
+      "gold_sql": "SELECT firstname, lastname FROM employee WHERE title = 'Sales Support Agent'",
+      "pred_sql": "SELECT firstname, lastname FROM employee WHERE title = 'Sales Support Agent' LIMIT 50",
+      "gold_rows": [
+        [
+          "Jane",
+          "Peacock"
+        ],
+        [
+          "Margaret",
+          "Park"
+        ],
+        [
+          "Steve",
+          "Johnson"
+        ]
+      ],
+      "pred_rows": [
+        [
+          "Jane",
+          "Peacock"
+        ],
+        [
+          "Margaret",
+          "Park"
+        ],
+        [
+          "Steve",
+          "Johnson"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_s08",
+      "category": "single_table",
+      "difficulty": "medium",
+      "question": "How many tracks have no composer listed?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 2.94,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM track WHERE composer IS NULL",
+      "pred_sql": "SELECT COUNT(*) FROM track WHERE composer = 'NULL' LIMIT 50",
+      "gold_rows": [
+        [
+          978
+        ]
+      ],
+      "pred_rows": [
+        [
+          0
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_s09",
+      "category": "single_table",
+      "difficulty": "medium",
+      "question": "What is the largest single invoice total, and how many invoices have that total?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 3.3,
+      "tables_missing": [],
+      "gold_sql": "SELECT total, COUNT(*) FROM invoice WHERE total = (SELECT MAX(total) FROM invoice)",
+      "pred_sql": "SELECT MAX(total), COUNT(*) FROM invoice WHERE total = (SELECT MAX(total) FROM invoice) LIMIT 50",
+      "gold_rows": [
+        [
+          25.86,
+          1
+        ]
+      ],
+      "pred_rows": [
+        [
+          25.86,
+          1
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_s10",
+      "category": "single_table",
+      "difficulty": "medium",
+      "question": "How many different countries do our customers come from?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 10.37,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(DISTINCT country) FROM customer",
+      "pred_sql": "SELECT COUNT(DISTINCT country) FROM customer LIMIT 50",
+      "gold_rows": [
+        [
+          24
+        ]
+      ],
+      "pred_rows": [
+        [
+          24
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_j01",
+      "category": "join",
+      "difficulty": "easy",
+      "question": "How many albums does AC/DC have?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 4.35,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM album a JOIN artist ar ON ar.artistid = a.artistid WHERE ar.name = 'AC/DC'",
+      "pred_sql": "SELECT COUNT(*) FROM album AS T1 JOIN artist AS T2 ON T1.artistid = T2.artistid WHERE T2.name = 'AC/DC' LIMIT 50",
+      "gold_rows": [
+        [
+          2
+        ]
+      ],
+      "pred_rows": [
+        [
+          2
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_j02",
+      "category": "join",
+      "difficulty": "easy",
+      "question": "How many tracks are in the Jazz genre?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 5.86,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM track t JOIN genre g ON g.genreid = t.genreid WHERE g.name = 'Jazz'",
+      "pred_sql": "SELECT COUNT(*) FROM track AS T1 JOIN genre AS T2 ON T1.genreid = T2.genreid WHERE T2.name = 'Jazz' LIMIT 50",
+      "gold_rows": [
+        [
+          130
+        ]
+      ],
+      "pred_rows": [
+        [
+          130
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_j03",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "List the names of the tracks on the album 'Let There Be Rock'.",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 10.52,
+      "tables_missing": [],
+      "gold_sql": "SELECT t.name FROM track t JOIN album a ON a.albumid = t.albumid WHERE a.title = 'Let There Be Rock'",
+      "pred_sql": "SELECT T1.name FROM track AS T1 JOIN album AS T2 ON T1.albumid = T2.albumid WHERE T2.title = 'Let There Be Rock' LIMIT 50",
+      "gold_rows": [
+        [
+          "Go Down"
+        ],
+        [
+          "Dog Eat Dog"
+        ],
+        [
+          "Let There Be Rock"
+        ],
+        [
+          "Bad Boy Boogie"
+        ],
+        [
+          "Problem Child"
+        ]
+      ],
+      "pred_rows": [
+        [
+          "Go Down"
+        ],
+        [
+          "Dog Eat Dog"
+        ],
+        [
+          "Let There Be Rock"
+        ],
+        [
+          "Bad Boy Boogie"
+        ],
+        [
+          "Problem Child"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_j04",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "How much money in total have customers from Germany spent?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 5.0,
+      "tables_missing": [],
+      "gold_sql": "SELECT ROUND(SUM(i.total), 2) FROM invoice i JOIN customer c ON c.customerid = i.customerid WHERE c.country = 'Germany'",
+      "pred_sql": "SELECT SUM(T1.total) FROM invoice AS T1 JOIN customer AS T2 ON T1.customerid = T2.customerid WHERE T2.country = 'Germany' LIMIT 50",
+      "gold_rows": [
+        [
+          156.48
+        ]
+      ],
+      "pred_rows": [
+        [
+          156.48
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_j05",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "How many tracks are video files (media type 'Protected MPEG-4 video file')?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 5.24,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM track t JOIN mediatype m ON m.mediatypeid = t.mediatypeid WHERE m.name = 'Protected MPEG-4 video file'",
+      "pred_sql": "SELECT COUNT(DISTINCT T1.trackid) FROM track AS T1 JOIN mediatype AS T2 ON T1.mediatypeid = T2.mediatypeid WHERE T2.name = 'Protected MPEG-4 video file' LIMIT 50",
+      "gold_rows": [
+        [
+          214
+        ]
+      ],
+      "pred_rows": [
+        [
+          214
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_j06",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "How many units of tracks by Iron Maiden have been sold?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 5.45,
+      "tables_missing": [
+        "invoiceline"
+      ],
+      "gold_sql": "SELECT SUM(il.quantity) FROM invoiceline il JOIN track t ON t.trackid = il.trackid JOIN album a ON a.albumid = t.albumid JOIN artist ar ON ar.artistid = a.artistid WHERE ar.name = 'Iron Maiden'",
+      "pred_sql": "SELECT SUM(t1.unitprice) FROM track AS t1 JOIN album AS t2 ON t1.albumid = t2.albumid JOIN artist AS t3 ON t2.artistid = t3.artistid WHERE t3.name = 'Iron Maiden' LIMIT 50",
+      "gold_rows": [
+        [
+          140
+        ]
+      ],
+      "pred_rows": [
+        [
+          210.87000000000046
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_j07",
+      "category": "join",
+      "difficulty": "hard",
+      "question": "How many tracks are in the playlist named 'Grunge'?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 7.43,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM playlisttrack pt JOIN playlist p ON p.playlistid = pt.playlistid WHERE p.name = 'Grunge'",
+      "pred_sql": "SELECT COUNT(*) FROM playlist AS t1 JOIN playlisttrack AS t3 ON t3.playlistid = t1.playlistid JOIN track AS t2 ON t3.trackid = t2.trackid WHERE t1.name = 'Grunge' LIMIT 50",
+      "gold_rows": [
+        [
+          15
+        ]
+      ],
+      "pred_rows": [
+        [
+          15
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_j08",
+      "category": "join",
+      "difficulty": "hard",
+      "question": "Which artist made the album 'Jagged Little Pill'?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 6.3,
+      "tables_missing": [],
+      "gold_sql": "SELECT ar.name FROM album a JOIN artist ar ON ar.artistid = a.artistid WHERE a.title = 'Jagged Little Pill'",
+      "pred_sql": "SELECT T2.name FROM album AS T1 JOIN artist AS T2 ON T1.artistid = T2.artistid WHERE title = 'Jagged Little Pill' LIMIT 50",
+      "gold_rows": [
+        [
+          "Alanis Morissette"
+        ]
+      ],
+      "pred_rows": [
+        [
+          "Alanis Morissette"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_j09",
+      "category": "join",
+      "difficulty": "hard",
+      "question": "What is the total revenue from Rock tracks (unit price times quantity)?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 7.54,
+      "tables_missing": [],
+      "gold_sql": "SELECT ROUND(SUM(il.unitprice * il.quantity), 2) FROM invoiceline il JOIN track t ON t.trackid = il.trackid JOIN genre g ON g.genreid = t.genreid WHERE g.name = 'Rock'",
+      "pred_sql": "SELECT SUM(T1.unitprice * T1.quantity) FROM invoiceline AS T1 JOIN track AS T2 ON T1.trackid = T2.trackid WHERE T2.genreid = (SELECT genreid FROM genre WHERE name = 'Rock') LIMIT 50",
+      "gold_rows": [
+        [
+          826.65
+        ]
+      ],
+      "pred_rows": [
+        [
+          826.6500000000061
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_j10",
+      "category": "join",
+      "difficulty": "hard",
+      "question": "How many different customers have bought at least one Metal track?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 11.27,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(DISTINCT i.customerid) FROM invoice i JOIN invoiceline il ON il.invoiceid = i.invoiceid JOIN track t ON t.trackid = il.trackid JOIN genre g ON g.genreid = t.genreid WHERE g.name = 'Metal'",
+      "pred_sql": "SELECT COUNT(DISTINCT t2.firstname) FROM invoiceline AS t4 JOIN invoice AS t3 ON t4.invoiceid = t3.invoiceid JOIN customer AS t2 ON t2.customerid = t3.customerid JOIN track AS t1 ON t1.trackid = t4.trackid JOIN genre AS t5 ON t1.genreid = t5.genreid WHERE t5.name = 'Metal' LIMIT 50",
+      "gold_rows": [
+        [
+          55
+        ]
+      ],
+      "pred_rows": [
+        [
+          53
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_g01",
+      "category": "group_by",
+      "difficulty": "easy",
+      "question": "How many customers are there in each country?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 10.34,
+      "tables_missing": [],
+      "gold_sql": "SELECT country, COUNT(*) FROM customer GROUP BY country",
+      "pred_sql": "SELECT COUNT(*), country FROM customer GROUP BY country LIMIT 50",
+      "gold_rows": [
+        [
+          "Argentina",
+          1
+        ],
+        [
+          "Australia",
+          1
+        ],
+        [
+          "Austria",
+          1
+        ],
+        [
+          "Belgium",
+          1
+        ],
+        [
+          "Brazil",
+          5
+        ]
+      ],
+      "pred_rows": [
+        [
+          1,
+          "Argentina"
+        ],
+        [
+          1,
+          "Australia"
+        ],
+        [
+          1,
+          "Austria"
+        ],
+        [
+          1,
+          "Belgium"
+        ],
+        [
+          5,
+          "Brazil"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_g02",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "Which 5 countries generated the most invoice revenue?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 14.36,
+      "tables_missing": [],
+      "gold_sql": "SELECT billingcountry, ROUND(SUM(total), 2) AS revenue FROM invoice GROUP BY billingcountry ORDER BY revenue DESC LIMIT 5",
+      "pred_sql": "SELECT billingcountry FROM invoice GROUP BY billingcountry ORDER BY SUM(total) DESC LIMIT 5",
+      "gold_rows": [
+        [
+          "USA",
+          523.06
+        ],
+        [
+          "Canada",
+          303.96
+        ],
+        [
+          "France",
+          195.1
+        ],
+        [
+          "Brazil",
+          190.1
+        ],
+        [
+          "Germany",
+          156.48
+        ]
+      ],
+      "pred_rows": [
+        [
+          "USA"
+        ],
+        [
+          "Canada"
+        ],
+        [
+          "France"
+        ],
+        [
+          "Brazil"
+        ],
+        [
+          "Germany"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_g03",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "Which 3 genres have the most tracks?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 4.15,
+      "tables_missing": [],
+      "gold_sql": "SELECT g.name, COUNT(*) AS n FROM track t JOIN genre g ON g.genreid = t.genreid GROUP BY g.name ORDER BY n DESC LIMIT 3",
+      "pred_sql": "SELECT T1.name FROM genre AS T1 JOIN track AS T2 ON T1.genreid = T2.genreid GROUP BY T1.name ORDER BY COUNT(*) DESC LIMIT 3",
+      "gold_rows": [
+        [
+          "Rock",
+          1297
+        ],
+        [
+          "Latin",
+          579
+        ],
+        [
+          "Metal",
+          374
+        ]
+      ],
+      "pred_rows": [
+        [
+          "Rock"
+        ],
+        [
+          "Latin"
+        ],
+        [
+          "Metal"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_g04",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "What was the total invoice revenue in each year?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 7.53,
+      "tables_missing": [],
+      "gold_sql": "SELECT strftime('%Y', invoicedate) AS yr, ROUND(SUM(total), 2) FROM invoice GROUP BY yr",
+      "pred_sql": "SELECT SUM(total), STRFTIME('%Y', invoicedate) FROM invoice GROUP BY STRFTIME('%Y', invoicedate) LIMIT 50",
+      "gold_rows": [
+        [
+          "2009",
+          449.46
+        ],
+        [
+          "2010",
+          481.45
+        ],
+        [
+          "2011",
+          469.58
+        ],
+        [
+          "2012",
+          477.53
+        ],
+        [
+          "2013",
+          450.58
+        ]
+      ],
+      "pred_rows": [
+        [
+          449.4600000000003,
+          "2009"
+        ],
+        [
+          481.45000000000033,
+          "2010"
+        ],
+        [
+          469.5800000000003,
+          "2011"
+        ],
+        [
+          477.53000000000026,
+          "2012"
+        ],
+        [
+          450.58000000000027,
+          "2013"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_g05",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "Which 3 artists have the most albums?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 3.81,
+      "tables_missing": [],
+      "gold_sql": "SELECT ar.name, COUNT(*) AS n FROM album a JOIN artist ar ON ar.artistid = a.artistid GROUP BY ar.name ORDER BY n DESC LIMIT 3",
+      "pred_sql": "SELECT T1.name FROM artist AS T1 JOIN album AS T2 ON T1.artistid = T2.artistid GROUP BY T1.name ORDER BY COUNT(*) DESC LIMIT 3",
+      "gold_rows": [
+        [
+          "Iron Maiden",
+          21
+        ],
+        [
+          "Led Zeppelin",
+          14
+        ],
+        [
+          "Deep Purple",
+          11
+        ]
+      ],
+      "pred_rows": [
+        [
+          "Iron Maiden"
+        ],
+        [
+          "Led Zeppelin"
+        ],
+        [
+          "Deep Purple"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_g06",
+      "category": "group_by",
+      "difficulty": "hard",
+      "question": "Which 3 customers have spent the most money? Give first and last name.",
+      "correct": true,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 2,
+      "seconds": 13.84,
+      "tables_missing": [
+        "invoice"
+      ],
+      "gold_sql": "SELECT c.firstname, c.lastname, ROUND(SUM(i.total), 2) AS spent FROM invoice i JOIN customer c ON c.customerid = i.customerid GROUP BY c.customerid ORDER BY spent DESC LIMIT 3",
+      "pred_sql": "SELECT t1.firstname, t1.lastname FROM customer AS t1 JOIN invoice AS t2 ON t1.customerid = t2.customerid GROUP BY t1.customerid ORDER BY SUM(t2.total) DESC LIMIT 3",
+      "gold_rows": [
+        [
+          "Helena",
+          "Hol\u00fd",
+          49.62
+        ],
+        [
+          "Richard",
+          "Cunningham",
+          47.62
+        ],
+        [
+          "Luis",
+          "Rojas",
+          46.62
+        ]
+      ],
+      "pred_rows": [
+        [
+          "Helena",
+          "Hol\u00fd"
+        ],
+        [
+          "Richard",
+          "Cunningham"
+        ],
+        [
+          "Luis",
+          "Rojas"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_g07",
+      "category": "group_by",
+      "difficulty": "hard",
+      "question": "Which 3 genres earned the most revenue (unit price times quantity)?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 7.72,
+      "tables_missing": [],
+      "gold_sql": "SELECT g.name, ROUND(SUM(il.unitprice * il.quantity), 2) AS rev FROM invoiceline il JOIN track t ON t.trackid = il.trackid JOIN genre g ON g.genreid = t.genreid GROUP BY g.name ORDER BY rev DESC LIMIT 3",
+      "pred_sql": "SELECT t4.name FROM invoiceline AS t1 JOIN invoice AS t2 ON t1.invoiceid = t2.invoiceid JOIN track AS t3 ON t1.trackid = t3.trackid JOIN genre AS t4 ON t3.genreid = t4.genreid GROUP BY t4.name ORDER BY SUM(t1.unitprice * t1.quantity) DESC LIMIT 3",
+      "gold_rows": [
+        [
+          "Rock",
+          826.65
+        ],
+        [
+          "Latin",
+          382.14
+        ],
+        [
+          "Metal",
+          261.36
+        ]
+      ],
+      "pred_rows": [
+        [
+          "Rock"
+        ],
+        [
+          "Latin"
+        ],
+        [
+          "Metal"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_g08",
+      "category": "group_by",
+      "difficulty": "hard",
+      "question": "Which artists have more than 20 albums?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 4.36,
+      "tables_missing": [],
+      "gold_sql": "SELECT ar.name, COUNT(*) FROM album a JOIN artist ar ON ar.artistid = a.artistid GROUP BY ar.name HAVING COUNT(*) > 20",
+      "pred_sql": "SELECT T1.name FROM artist AS T1 JOIN album AS T2 ON T1.artistid = T2.artistid GROUP BY T1.name HAVING COUNT(*) > 20 LIMIT 50",
+      "gold_rows": [
+        [
+          "Iron Maiden",
+          21
+        ]
+      ],
+      "pred_rows": [
+        [
+          "Iron Maiden"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_g09",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "What is the average track length in seconds for each media type?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 5.17,
+      "tables_missing": [],
+      "gold_sql": "SELECT m.name, AVG(t.milliseconds) / 1000.0 FROM track t JOIN mediatype m ON m.mediatypeid = t.mediatypeid GROUP BY m.name",
+      "pred_sql": "SELECT AVG(milliseconds), mediatypeid FROM track GROUP BY mediatypeid LIMIT 50",
+      "gold_rows": [
+        [
+          "AAC audio file",
+          276.5069090909091
+        ],
+        [
+          "MPEG audio file",
+          265.57428872775216
+        ],
+        [
+          "Protected AAC audio file",
+          281.72387341772156
+        ],
+        [
+          "Protected MPEG-4 video file",
+          2342.940425233645
+        ],
+        [
+          "Purchased AAC audio file",
+          260.8947142857143
+        ]
+      ],
+      "pred_rows": [
+        [
+          265574.28872775217,
+          1
+        ],
+        [
+          281723.87341772154,
+          2
+        ],
+        [
+          2342940.425233645,
+          3
+        ],
+        [
+          260894.7142857143,
+          4
+        ],
+        [
+          276506.9090909091,
+          5
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_g10",
+      "category": "group_by",
+      "difficulty": "hard",
+      "question": "Which 3 albums have the most tracks?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 4.16,
+      "tables_missing": [],
+      "gold_sql": "SELECT a.title, COUNT(*) AS n FROM track t JOIN album a ON a.albumid = t.albumid GROUP BY a.albumid ORDER BY n DESC LIMIT 3",
+      "pred_sql": "SELECT albumid FROM track GROUP BY albumid ORDER BY COUNT(*) DESC LIMIT 3",
+      "gold_rows": [
+        [
+          "Greatest Hits",
+          57
+        ],
+        [
+          "Minha Historia",
+          34
+        ],
+        [
+          "Unplugged",
+          30
+        ]
+      ],
+      "pred_rows": [
+        [
+          141
+        ],
+        [
+          23
+        ],
+        [
+          73
+        ]
+      ],
+      "last_error": null
+    }
+  ],
+  "discuss": []
+}

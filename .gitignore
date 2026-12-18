@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Data: rebuilt by `python data/setup_db.py`
+data/raw/
+data/*.db
+
+# Uploaded files turned into SQLite, and sample CSVs (both rebuildable)
+data/uploads/
+data/sample_upload/
+
+# Fine-tuned model files (GGUF ~2 GB), downloaded from Kaggle
+models/*.gguf
+# ...except the sample cricket DB, so the app runs right after cloning (Cricsheet, ODC-By: credited in README)
+!data/cricket.db
+
+# Saved chats (personal)
+data/chats.db
+
+# Personal planning notes
+CLAUDE.md
+project_guideline.md
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store

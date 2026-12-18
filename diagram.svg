@@ -1,0 +1,171 @@
+<svg class="dark " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 809.7 446" width="809.7" height="446" id="ma7d312__root" data-diagram-type="ascii">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-note .m-label{fill:var(--m-note-text)}.mercat .t-label{font-size:13px;font-weight:500}</style>
+  <style data-mercat-style="theme-light">#ma7d312__root{--m-text:#1f1f1f;--m-line:#545454;--m-note-text:#1f1f1f}</style>
+  <style data-mercat-style="theme-dark">#ma7d312__root.dark{--m-text:#e3e3e3;--m-line:#bfbfbf;--m-note-text:#e3e3e3}</style>
+  <style data-mercat-style="type">#ma7d312__root .bus-line{fill:none;stroke:var(--m-line);stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}#ma7d312__root .annotation-text{fill:var(--m-text);font-size:13px;font-weight:500;white-space:pre}</style>
+  <style data-mercat-style="diagram">#ma7d312__root text{font-family:Google Sans Mono, Roboto Mono, monospace}</style>
+  <g class="mercat mercat-ascii">
+    <g class="m-edge" id="ma7d312__edge__pt__a1__0" data-role="connector">
+      <line x1="19.25" y1="47" x2="36.25" y2="47" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__a2__0" data-role="connector">
+      <line x1="53.25" y1="69" x2="70.25" y2="69" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__a4__0" data-role="connector">
+      <line x1="53.25" y1="91" x2="70.25" y2="91" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__a6__0" data-role="connector">
+      <line x1="19.25" y1="113" x2="36.25" y2="113" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__pt__0" data-role="connector">
+      <line x1="53.25" y1="135" x2="70.25" y2="135" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__a7__pt__0" data-role="connector">
+      <line x1="87.25" y1="135" x2="95.75" y2="135" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__a7__a8__0" data-role="connector">
+      <line x1="138.25" y1="135" x2="146.75" y2="135" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__a9__0" data-role="connector">
+      <line x1="53.25" y1="157" x2="70.25" y2="157" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__a11__0" data-role="connector">
+      <line x1="53.25" y1="179" x2="70.25" y2="179" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__a13__0" data-role="connector">
+      <line x1="53.25" y1="201" x2="70.25" y2="201" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__a15__0" data-role="connector">
+      <line x1="53.25" y1="223" x2="70.25" y2="223" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__a17__0" data-role="connector">
+      <line x1="53.25" y1="245" x2="70.25" y2="245" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__a19__0" data-role="connector">
+      <line x1="53.25" y1="267" x2="70.25" y2="267" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__a21__0" data-role="connector">
+      <line x1="53.25" y1="289" x2="70.25" y2="289" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__a23__0" data-role="connector">
+      <line x1="19.25" y1="311" x2="36.25" y2="311" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__a24__0" data-role="connector">
+      <line x1="53.25" y1="333" x2="70.25" y2="333" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__a25__0" data-role="connector">
+      <line x1="19.25" y1="355" x2="36.25" y2="355" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__a27__0" data-role="connector">
+      <line x1="19.25" y1="377" x2="36.25" y2="377" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__a29__0" data-role="connector">
+      <line x1="19.25" y1="399" x2="36.25" y2="399" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__a30__0" data-role="connector">
+      <line x1="19.25" y1="421" x2="36.25" y2="421" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__pt__1" data-role="connector">
+      <line x1="19.25" y1="47" x2="19.25" y2="421" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__pt__2" data-role="connector">
+      <line x1="53.25" y1="69" x2="53.25" y2="91" class="m-path bus-line"/>
+    </g>
+    <g class="m-edge" id="ma7d312__edge__pt__pt__3" data-role="connector">
+      <line x1="53.25" y1="135" x2="53.25" y2="289" class="m-path bus-line"/>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a0" data-role="annotation">
+      <text x="15" y="25" class="m-label t-label annotation-text" text-anchor="start">sql-agent/</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a1" data-role="annotation">
+      <text x="49" y="47" class="m-label t-label annotation-text" text-anchor="start">data/</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a2" data-role="annotation">
+      <text x="83" y="69" class="m-label t-label annotation-text" text-anchor="start">setup_db.py</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a3" data-role="annotation">
+      <text x="295.5" y="69" class="m-label t-label annotation-text" text-anchor="start"># Creates a 5-table SQLite e-commerce database with sample data</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a4" data-role="annotation">
+      <text x="83" y="91" class="m-label t-label annotation-text" text-anchor="start">benchmark_60.json</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a5" data-role="annotation">
+      <text x="295.5" y="91" class="m-label t-label annotation-text" text-anchor="start"># 60 test questions (20 simple, 20 joins, 20 aggregations)</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a6" data-role="annotation">
+      <text x="49" y="113" class="m-label t-label annotation-text" text-anchor="start">src/</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a7" data-role="annotation">
+      <text x="100" y="135" class="m-label t-label annotation-text" text-anchor="start">init</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a8" data-role="annotation">
+      <text x="151" y="135" class="m-label t-label annotation-text" text-anchor="start">.py</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a9" data-role="annotation">
+      <text x="83" y="157" class="m-label t-label annotation-text" text-anchor="start">config.py</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a10" data-role="annotation">
+      <text x="295.5" y="157" class="m-label t-label annotation-text" text-anchor="start"># Model name, Ollama URL, context size, max retries (3)</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a11" data-role="annotation">
+      <text x="83" y="179" class="m-label t-label annotation-text" text-anchor="start">schema_pruner.py</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a12" data-role="annotation">
+      <text x="295.5" y="179" class="m-label t-label annotation-text" text-anchor="start"># Extracts schemas via SQLAlchemy + BFS 1-hop FK lookup</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a13" data-role="annotation">
+      <text x="83" y="201" class="m-label t-label annotation-text" text-anchor="start">ast_validator.py</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a14" data-role="annotation">
+      <text x="295.5" y="201" class="m-label t-label annotation-text" text-anchor="start"># SQLGlot read-only check + automatic LIMIT 50</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a15" data-role="annotation">
+      <text x="83" y="223" class="m-label t-label annotation-text" text-anchor="start">db_executor.py</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a16" data-role="annotation">
+      <text x="295.5" y="223" class="m-label t-label annotation-text" text-anchor="start"># Runs read-only SQLite queries and catches errors</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a17" data-role="annotation">
+      <text x="83" y="245" class="m-label t-label annotation-text" text-anchor="start">llm_client.py</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a18" data-role="annotation">
+      <text x="295.5" y="245" class="m-label t-label annotation-text" text-anchor="start"># Talks to Ollama and validates JSON output with Pydantic</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a19" data-role="annotation">
+      <text x="83" y="267" class="m-label t-label annotation-text" text-anchor="start">agent_loop.py</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a20" data-role="annotation">
+      <text x="295.5" y="267" class="m-label t-label annotation-text" text-anchor="start"># Main while-loop connecting pruning, LLM, validation &amp; retries</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a21" data-role="annotation">
+      <text x="83" y="289" class="m-label t-label annotation-text" text-anchor="start">evaluate.py</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a22" data-role="annotation">
+      <text x="295.5" y="289" class="m-label t-label annotation-text" text-anchor="start"># Benchmarks accuracy, error recovery rate &amp; speed on 60 queries</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a23" data-role="annotation">
+      <text x="49" y="311" class="m-label t-label annotation-text" text-anchor="start">notebooks/</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a24" data-role="annotation">
+      <text x="83" y="333" class="m-label t-label annotation-text" text-anchor="start">finetune_qwen_qlora.ipynb # Kaggle T4 PyTorch + PEFT + TRL fine-tuning notebook</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a25" data-role="annotation">
+      <text x="49" y="355" class="m-label t-label annotation-text" text-anchor="start">api.py</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a26" data-role="annotation">
+      <text x="295.5" y="355" class="m-label t-label annotation-text" text-anchor="start"># Simple FastAPI endpoint (`POST /query`)</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a27" data-role="annotation">
+      <text x="49" y="377" class="m-label t-label annotation-text" text-anchor="start">app.py</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a28" data-role="annotation">
+      <text x="295.5" y="377" class="m-label t-label annotation-text" text-anchor="start"># Simple ~50-line Streamlit UI to test and demo the agent</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a29" data-role="annotation">
+      <text x="49" y="399" class="m-label t-label annotation-text" text-anchor="start">requirements.txt</text>
+    </g>
+    <g class="m-node m-note" id="ma7d312__note__a30" data-role="annotation">
+      <text x="49" y="421" class="m-label t-label annotation-text" text-anchor="start">README.md</text>
+    </g>
+  </g>
+</svg>

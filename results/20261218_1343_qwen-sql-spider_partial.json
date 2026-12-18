@@ -1,0 +1,110 @@
+{
+  "model": "qwen-sql-spider",
+  "max_retries": 3,
+  "summary": {
+    "execution_accuracy": "2/3 (67%)",
+    "first_try_accuracy": "2/3 (67%)",
+    "first_attempt_error_rate": "0/3 (0%)",
+    "retry_recovery_rate": "-",
+    "ran_but_wrong": "1/3 (33%)",
+    "no_answer": "0/3 (0%)",
+    "needed_tables_sent": "3/3 (100%)",
+    "latency_s": {
+      "mean": 9.1,
+      "median": 8.8,
+      "p90": 10.2
+    },
+    "by_category": {
+      "single_table": "1/1 (100%)",
+      "join": "1/1 (100%)",
+      "group_by": "0/1 (0%)"
+    },
+    "by_difficulty": {
+      "easy": "1/1 (100%)",
+      "medium": "1/2 (50%)"
+    }
+  },
+  "questions": [
+    {
+      "id": "s01",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many ODI matches are in the database?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 8.81,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM matches WHERE format = 'ODI'",
+      "pred_sql": "SELECT COUNT(DISTINCT match_id) FROM matches WHERE format = 'ODI' LIMIT 50",
+      "gold_rows": [
+        [
+          2651
+        ]
+      ],
+      "pred_rows": [
+        [
+          2651
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j01",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "How many runs has Virat Kohli scored in ODIs?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 10.25,
+      "tables_missing": [],
+      "gold_sql": "SELECT SUM(b.runs) FROM batting_innings b JOIN players p ON p.player_id = b.player_id JOIN matches m ON m.match_id = b.match_id WHERE p.name = 'V Kohli' AND m.format = 'ODI'",
+      "pred_sql": "SELECT SUM(T1.runs) FROM batting_innings AS T1 JOIN players AS T2 ON T1.player_id = T2.player_id JOIN matches AS T3 ON T1.match_id = T3.match_id WHERE T3.format = 'ODI' AND T2.name = 'V Kohli' LIMIT 50",
+      "gold_rows": [
+        [
+          15220
+        ]
+      ],
+      "pred_rows": [
+        [
+          15220
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g01",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "Which team has won the most ODIs since 2015, and how many?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 8.3,
+      "tables_missing": [],
+      "gold_sql": "SELECT t.name, COUNT(*) AS wins FROM matches m JOIN teams t ON t.team_id = m.winner_id WHERE m.format = 'ODI' AND m.start_date >= '2015-01-01' GROUP BY t.name ORDER BY wins DESC LIMIT 1",
+      "pred_sql": "SELECT winner_id, COUNT(*) FROM matches WHERE format = 'ODI' AND start_date >= '2015-01-01' GROUP BY winner_id ORDER BY COUNT(*) DESC LIMIT 1",
+      "gold_rows": [
+        [
+          "India",
+          139
+        ]
+      ],
+      "pred_rows": [
+        [
+          6,
+          139
+        ]
+      ],
+      "last_error": null
+    }
+  ],
+  "discuss": []
+}

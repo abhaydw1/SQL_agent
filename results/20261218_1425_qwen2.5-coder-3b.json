@@ -1,0 +1,2061 @@
+{
+  "model": "qwen2.5-coder:3b",
+  "max_retries": 3,
+  "summary": {
+    "execution_accuracy": "38/60 (63%)",
+    "first_try_accuracy": "30/60 (50%)",
+    "first_attempt_error_rate": "21/60 (35%)",
+    "retry_recovery_rate": "8/21 (38%)",
+    "ran_but_wrong": "17/60 (28%)",
+    "no_answer": "5/60 (8%)",
+    "needed_tables_sent": "60/60 (100%)",
+    "latency_s": {
+      "mean": 12.4,
+      "median": 9.6,
+      "p90": 28.8
+    },
+    "by_category": {
+      "single_table": "15/20 (75%)",
+      "join": "12/20 (60%)",
+      "group_by": "11/20 (55%)"
+    },
+    "by_difficulty": {
+      "easy": "13/16 (81%)",
+      "medium": "23/30 (77%)",
+      "hard": "2/14 (14%)"
+    },
+    "discuss_keyword_checks": "4/6 (67%)"
+  },
+  "questions": [
+    {
+      "id": "s01",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many ODI matches are in the database?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 9.67,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM matches WHERE format = 'ODI'",
+      "pred_sql": "SELECT COUNT(*) FROM matches WHERE format = 'ODI' LIMIT 50",
+      "gold_rows": [
+        [
+          2651
+        ]
+      ],
+      "pred_rows": [
+        [
+          2651
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s02",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many Test matches ended in a draw?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 3.85,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM matches WHERE format = 'Test' AND result = 'draw'",
+      "pred_sql": "SELECT COUNT(*) FROM matches WHERE format = 'Test' AND result = 'draw' LIMIT 50",
+      "gold_rows": [
+        [
+          174
+        ]
+      ],
+      "pred_rows": [
+        [
+          174
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s03",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many matches were decided by the D/L method?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 3.49,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM matches WHERE method = 'D/L'",
+      "pred_sql": "SELECT COUNT(*) FROM matches WHERE method = 'D/L' LIMIT 50",
+      "gold_rows": [
+        [
+          353
+        ]
+      ],
+      "pred_rows": [
+        [
+          353
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s04",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many T20I matches ended in a tie?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 3.96,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM matches WHERE format = 'T20I' AND result = 'tie'",
+      "pred_sql": "SELECT COUNT(match_id) FROM matches WHERE format = 'T20I' AND result = 'tie' LIMIT 50",
+      "gold_rows": [
+        [
+          38
+        ]
+      ],
+      "pred_rows": [
+        [
+          38
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s05",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "What is the start date of the earliest match in the database?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 3.35,
+      "tables_missing": [],
+      "gold_sql": "SELECT MIN(start_date) FROM matches",
+      "pred_sql": "SELECT MIN(start_date) FROM matches LIMIT 50",
+      "gold_rows": [
+        [
+          "2001-12-19"
+        ]
+      ],
+      "pred_rows": [
+        [
+          "2001-12-19"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s06",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many matches of all formats started in 2019?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 3.76,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM matches WHERE start_date >= '2019-01-01' AND start_date < '2020-01-01'",
+      "pred_sql": "SELECT COUNT(*) FROM matches WHERE STRFTIME('%Y', start_date) = '2019' LIMIT 50",
+      "gold_rows": [
+        [
+          369
+        ]
+      ],
+      "pred_rows": [
+        [
+          369
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s07",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many teams are in the database?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 3.57,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM teams",
+      "pred_sql": "SELECT COUNT(*) FROM teams LIMIT 50",
+      "gold_rows": [
+        [
+          112
+        ]
+      ],
+      "pred_rows": [
+        [
+          112
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s08",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many venues are in the city of Mumbai?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 2,
+      "seconds": 9.58,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM venues WHERE city = 'Mumbai'",
+      "pred_sql": "SELECT COUNT(T1.venue_id) FROM venues AS T1 INNER JOIN venues AS T2 ON T1.venue_id = T2.venue_id WHERE T2.name = 'Mumbai' LIMIT 50",
+      "gold_rows": [
+        [
+          2
+        ]
+      ],
+      "pred_rows": [
+        [
+          0
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s09",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "What is the highest team total in any innings?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 13.02,
+      "tables_missing": [],
+      "gold_sql": "SELECT MAX(runs) FROM innings",
+      "pred_sql": "SELECT MAX(runs) AS highest_team_total FROM innings LIMIT 50",
+      "gold_rows": [
+        [
+          823
+        ]
+      ],
+      "pred_rows": [
+        [
+          823
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s10",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many innings were declared?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 7.94,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM innings WHERE declared = 1",
+      "pred_sql": "SELECT COUNT(*) AS declared_innings FROM innings WHERE declared = 1 LIMIT 50",
+      "gold_rows": [
+        [
+          536
+        ]
+      ],
+      "pred_rows": [
+        [
+          536
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s11",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "What is the highest score made by a batter in a single innings?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 13.05,
+      "tables_missing": [],
+      "gold_sql": "SELECT MAX(runs) FROM batting_innings",
+      "pred_sql": "SELECT MAX(runs) AS highest_score FROM batting_innings LIMIT 50",
+      "gold_rows": [
+        [
+          400
+        ]
+      ],
+      "pred_rows": [
+        [
+          400
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s12",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many times has a batter scored 100 or more runs in an innings?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 5.16,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM batting_innings WHERE runs >= 100",
+      "pred_sql": "SELECT COUNT(*) FROM batting_innings AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T1.runs >= 100 LIMIT 50",
+      "gold_rows": [
+        [
+          3484
+        ]
+      ],
+      "pred_rows": [
+        [
+          3484
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s13",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many times has a batter been out stumped?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 7.87,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM batting_innings WHERE dismissal = 'stumped'",
+      "pred_sql": "SELECT COUNT(*) AS stumped_outs FROM batting_innings WHERE dismissal = 'stumped' LIMIT 50",
+      "gold_rows": [
+        [
+          2846
+        ]
+      ],
+      "pred_rows": [
+        [
+          2846
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s14",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "What is the most sixes hit by a batter in a single innings?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 5.76,
+      "tables_missing": [],
+      "gold_sql": "SELECT MAX(sixes) FROM batting_innings",
+      "pred_sql": "SELECT T2.name, COUNT(T1.sixes) AS sixes_hit FROM batting_innings AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id GROUP BY T1.player_id, T1.innings_no ORDER BY sixes_hit DESC LIMIT 1",
+      "gold_rows": [
+        [
+          18
+        ]
+      ],
+      "pred_rows": [
+        [
+          "V Kohli",
+          273
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s15",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "What is the most wickets taken by a bowler in a single innings?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": false,
+      "attempts": 4,
+      "seconds": 33.11,
+      "tables_missing": [],
+      "gold_sql": "SELECT MAX(wickets) FROM bowling_innings",
+      "pred_sql": null,
+      "gold_rows": [
+        [
+          10
+        ]
+      ],
+      "pred_rows": null,
+      "last_error": "Could not answer after 4 attempt(s). Last error: Same query as an earlier failed attempt."
+    },
+    {
+      "id": "s16",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many times has a bowler taken 5 or more wickets in an innings?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 4.84,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM bowling_innings WHERE wickets >= 5",
+      "pred_sql": "SELECT COUNT(T1.bowling_id) FROM bowling_innings AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T1.wickets >= 5 LIMIT 50",
+      "gold_rows": [
+        [
+          1742
+        ]
+      ],
+      "pred_rows": [
+        [
+          1742
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s17",
+      "category": "single_table",
+      "difficulty": "medium",
+      "question": "How many Test matches were won by an innings?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 11.33,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM matches WHERE format = 'Test' AND win_by_innings = 1",
+      "pred_sql": "SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN innings AS T2 ON T1.match_id = T2.match_id WHERE T1.format = 'Test' AND T2.wickets = 0 LIMIT 50",
+      "gold_rows": [
+        [
+          170
+        ]
+      ],
+      "pred_rows": [
+        [
+          55
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s18",
+      "category": "single_table",
+      "difficulty": "medium",
+      "question": "What is the largest winning margin by runs in an ODI?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": false,
+      "attempts": 4,
+      "seconds": 33.3,
+      "tables_missing": [],
+      "gold_sql": "SELECT MAX(win_by_runs) FROM matches WHERE format = 'ODI'",
+      "pred_sql": null,
+      "gold_rows": [
+        [
+          342
+        ]
+      ],
+      "pred_rows": null,
+      "last_error": "Could not answer after 4 attempt(s). Last error: no such column: T1.runs. Column 'runs' exists only in: batting_innings, innings. Refer to it with the right table name or alias, e.g. batting_innings.runs"
+    },
+    {
+      "id": "s19",
+      "category": "single_table",
+      "difficulty": "medium",
+      "question": "In how many matches did the toss winner choose to field first?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 5.84,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM matches WHERE toss_decision = 'field'",
+      "pred_sql": "SELECT COUNT(DISTINCT T1.match_id) FROM matches AS T1 INNER JOIN teams AS T2 ON T1.toss_winner_id = T2.team_id WHERE T1.toss_decision = 'field' LIMIT 50",
+      "gold_rows": [
+        [
+          3659
+        ]
+      ],
+      "pred_rows": [
+        [
+          3659
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "s20",
+      "category": "single_table",
+      "difficulty": "medium",
+      "question": "How many matches have been played in each format?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 5.53,
+      "tables_missing": [],
+      "gold_sql": "SELECT format, COUNT(*) FROM matches GROUP BY format",
+      "pred_sql": "SELECT format, COUNT(*) AS match_count FROM matches GROUP BY format LIMIT 50",
+      "gold_rows": [
+        [
+          "ODI",
+          2651
+        ],
+        [
+          "T20I",
+          3685
+        ],
+        [
+          "Test",
+          907
+        ]
+      ],
+      "pred_rows": [
+        [
+          "ODI",
+          2651
+        ],
+        [
+          "T20I",
+          3685
+        ],
+        [
+          "Test",
+          907
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j01",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "How many runs has Virat Kohli scored in ODIs?",
+      "correct": true,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 2,
+      "seconds": 10.53,
+      "tables_missing": [],
+      "gold_sql": "SELECT SUM(b.runs) FROM batting_innings b JOIN players p ON p.player_id = b.player_id JOIN matches m ON m.match_id = b.match_id WHERE p.name = 'V Kohli' AND m.format = 'ODI'",
+      "pred_sql": "SELECT SUM(batting_innings.runs) AS total_runs FROM batting_innings JOIN players ON batting_innings.player_id = players.player_id JOIN matches ON matches.match_id = batting_innings.match_id WHERE players.name = 'V Kohli' AND matches.format = 'ODI' LIMIT 50",
+      "gold_rows": [
+        [
+          15220
+        ]
+      ],
+      "pred_rows": [
+        [
+          15220
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j02",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "How many sixes has Rohit Sharma hit in T20Is?",
+      "correct": true,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 2,
+      "seconds": 15.72,
+      "tables_missing": [],
+      "gold_sql": "SELECT SUM(b.sixes) FROM batting_innings b JOIN players p ON p.player_id = b.player_id JOIN matches m ON m.match_id = b.match_id WHERE p.name = 'RG Sharma' AND m.format = 'T20I'",
+      "pred_sql": "SELECT SUM(batting_innings.sixes) AS total_sixes FROM batting_innings JOIN players ON batting_innings.player_id = players.player_id JOIN matches ON matches.match_id = batting_innings.match_id WHERE players.name = 'RG Sharma' AND matches.format = 'T20I' LIMIT 50",
+      "gold_rows": [
+        [
+          194
+        ]
+      ],
+      "pred_rows": [
+        [
+          194
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j03",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "How many wickets has Jasprit Bumrah taken in Test matches?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 8.04,
+      "tables_missing": [],
+      "gold_sql": "SELECT SUM(bw.wickets) FROM bowling_innings bw JOIN players p ON p.player_id = bw.player_id JOIN matches m ON m.match_id = bw.match_id WHERE p.name = 'JJ Bumrah' AND m.format = 'Test'",
+      "pred_sql": "SELECT SUM(bw.wickets) AS total_wickets FROM bowling_innings AS bw JOIN players AS p ON bw.player_id = p.player_id WHERE bw.match_id IN (SELECT match_id FROM matches WHERE format = 'Test') AND p.name = 'JJ Bumrah' LIMIT 50",
+      "gold_rows": [
+        [
+          241
+        ]
+      ],
+      "pred_rows": [
+        [
+          241
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j04",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "Who was the player of the match in the ODI played on 2023-11-19?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 5.06,
+      "tables_missing": [],
+      "gold_sql": "SELECT p.name FROM matches m JOIN players p ON p.player_id = m.player_of_match_id WHERE m.format = 'ODI' AND m.start_date = '2023-11-19'",
+      "pred_sql": "SELECT T2.name FROM matches AS T1 INNER JOIN players AS T2 ON T1.player_of_match_id = T2.player_id WHERE T1.format = 'ODI' AND T1.start_date = '2023-11-19' LIMIT 50",
+      "gold_rows": [
+        [
+          "TM Head"
+        ]
+      ],
+      "pred_rows": [
+        [
+          "TM Head"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j05",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "Which team won the ODI played on 2023-11-19?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 9.56,
+      "tables_missing": [],
+      "gold_sql": "SELECT t.name FROM matches m JOIN teams t ON t.team_id = m.winner_id WHERE m.format = 'ODI' AND m.start_date = '2023-11-19'",
+      "pred_sql": "SELECT T2.name FROM matches AS T1 INNER JOIN teams AS T2 ON T1.winner_id = T2.team_id WHERE T1.format = 'ODI' AND T1.start_date = '2023-11-19' LIMIT 50",
+      "gold_rows": [
+        [
+          "Australia"
+        ]
+      ],
+      "pred_rows": [
+        [
+          "Australia"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j06",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "At which venue was the ODI on 2023-11-19 played?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 9.23,
+      "tables_missing": [],
+      "gold_sql": "SELECT v.name FROM matches m JOIN venues v ON v.venue_id = m.venue_id WHERE m.format = 'ODI' AND m.start_date = '2023-11-19'",
+      "pred_sql": "SELECT v.name FROM venues AS v JOIN matches AS m ON v.venue_id = m.venue_id WHERE m.format = 'ODI' AND m.start_date = '2023-11-19' LIMIT 50",
+      "gold_rows": [
+        [
+          "Narendra Modi Stadium, Ahmedabad"
+        ]
+      ],
+      "pred_rows": [
+        [
+          "Narendra Modi Stadium, Ahmedabad"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j07",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "How many Test matches has India won?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 6.15,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM matches m JOIN teams t ON t.team_id = m.winner_id WHERE t.name = 'India' AND m.format = 'Test'",
+      "pred_sql": "SELECT COUNT(*) FROM matches AS T1 INNER JOIN teams AS T2 ON T1.team1_id = T2.team_id OR T1.team2_id = T2.team_id WHERE T1.format = 'Test' AND T2.name = 'India' AND T1.winner_id = T2.team_id LIMIT 50",
+      "gold_rows": [
+        [
+          105
+        ]
+      ],
+      "pred_rows": [
+        [
+          105
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j08",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "How many ODI matches have been played at Eden Gardens?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 4.56,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM matches m JOIN venues v ON v.venue_id = m.venue_id WHERE v.name LIKE 'Eden Gardens%' AND m.format = 'ODI'",
+      "pred_sql": "SELECT COUNT(DISTINCT T1.match_id) FROM matches AS T1 INNER JOIN venues AS T2 ON T1.venue_id = T2.venue_id WHERE T1.format = 'ODI' AND T2.name = 'Eden Gardens' LIMIT 50",
+      "gold_rows": [
+        [
+          16
+        ]
+      ],
+      "pred_rows": [
+        [
+          0
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j09",
+      "category": "join",
+      "difficulty": "hard",
+      "question": "How many times has Steve Smith been out for zero runs in Test matches?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 2,
+      "seconds": 15.82,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM batting_innings b JOIN players p ON p.player_id = b.player_id JOIN matches m ON m.match_id = b.match_id WHERE p.name = 'SPD Smith' AND m.format = 'Test' AND b.runs = 0 AND b.is_out = 1",
+      "pred_sql": "SELECT COUNT(*) FROM batting_innings AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN players AS T3 ON T1.player_id = T3.player_id WHERE T3.player_id = 4 AND T1.dismissal = 'not out' AND T1.runs = 0 AND T2.format = 'Test' LIMIT 50",
+      "gold_rows": [
+        [
+          11
+        ]
+      ],
+      "pred_rows": [
+        [
+          0
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j10",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "How many Test centuries (100 or more runs in an innings) has Joe Root scored?",
+      "correct": true,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 2,
+      "seconds": 19.53,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM batting_innings b JOIN players p ON p.player_id = b.player_id JOIN matches m ON m.match_id = b.match_id WHERE p.name = 'JE Root' AND m.format = 'Test' AND b.runs >= 100",
+      "pred_sql": "SELECT COUNT(*) AS test_centuries FROM batting_innings AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id INNER JOIN matches AS T3 ON T1.match_id = T3.match_id WHERE T2.name = 'JE Root' AND T3.format = 'Test' AND T1.runs >= 100 LIMIT 50",
+      "gold_rows": [
+        [
+          41
+        ]
+      ],
+      "pred_rows": [
+        [
+          41
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j11",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "What is Virat Kohli's highest score in a T20I innings?",
+      "correct": true,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 2,
+      "seconds": 11.54,
+      "tables_missing": [],
+      "gold_sql": "SELECT MAX(b.runs) FROM batting_innings b JOIN players p ON p.player_id = b.player_id JOIN matches m ON m.match_id = b.match_id WHERE p.name = 'V Kohli' AND m.format = 'T20I'",
+      "pred_sql": "SELECT T2.name, T1.runs FROM batting_innings AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id INNER JOIN matches AS T3 ON T1.match_id = T3.match_id WHERE T3.format = 'T20I' AND T2.name = 'V Kohli' ORDER BY T1.runs DESC LIMIT 1",
+      "gold_rows": [
+        [
+          94
+        ]
+      ],
+      "pred_rows": [
+        [
+          "V Kohli",
+          94
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j12",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "How many international matches has MS Dhoni played?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 9.7,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM match_players mp JOIN players p ON p.player_id = mp.player_id WHERE p.name = 'MS Dhoni'",
+      "pred_sql": "SELECT COUNT(DISTINCT T2.match_id) FROM players AS T1 INNER JOIN match_players AS T2 ON T1.player_id = T2.player_id WHERE T1.name = 'MS Dhoni' LIMIT 50",
+      "gold_rows": [
+        [
+          512
+        ]
+      ],
+      "pred_rows": [
+        [
+          512
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j13",
+      "category": "join",
+      "difficulty": "hard",
+      "question": "How many times has James Anderson dismissed Virat Kohli?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": false,
+      "attempts": 4,
+      "seconds": 27.33,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM batting_innings b JOIN players bat ON bat.player_id = b.player_id JOIN players bowl ON bowl.player_id = b.bowler_id WHERE bat.name = 'V Kohli' AND bowl.name = 'JM Anderson'",
+      "pred_sql": null,
+      "gold_rows": [
+        [
+          10
+        ]
+      ],
+      "pred_rows": null,
+      "last_error": "Could not answer after 4 attempt(s). Last error: Same query as an earlier failed attempt."
+    },
+    {
+      "id": "j14",
+      "category": "join",
+      "difficulty": "hard",
+      "question": "What is Virat Kohli's batting average in ODIs?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 4,
+      "seconds": 33.11,
+      "tables_missing": [],
+      "gold_sql": "SELECT SUM(b.runs) * 1.0 / NULLIF(SUM(b.is_out), 0) FROM batting_innings b JOIN players p ON p.player_id = b.player_id JOIN matches m ON m.match_id = b.match_id WHERE p.name = 'V Kohli' AND m.format = 'ODI'",
+      "pred_sql": "SELECT CAST(SUM(batting_innings.runs) AS REAL) / SUM(batting_innings.balls) AS batting_average FROM batting_innings INNER JOIN players ON batting_innings.player_id = players.player_id INNER JOIN matches ON matches.match_id = batting_innings.match_id WHERE players.name = 'V Kohli' AND matches.format = 'ODI' AND batting_innings.is_out = 0 GROUP BY players.player_id HAVING COUNT(*) >= 10 LIMIT 50",
+      "gold_rows": [
+        [
+          58.091603053435115
+        ]
+      ],
+      "pred_rows": [
+        [
+          1.0901194353963084
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j15",
+      "category": "join",
+      "difficulty": "hard",
+      "question": "What is Jasprit Bumrah's economy rate in ODIs (runs conceded per over)?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 3,
+      "seconds": 23.9,
+      "tables_missing": [],
+      "gold_sql": "SELECT SUM(bw.runs_conceded) * 6.0 / NULLIF(SUM(bw.balls_bowled), 0) FROM bowling_innings bw JOIN players p ON p.player_id = bw.player_id JOIN matches m ON m.match_id = bw.match_id WHERE p.name = 'JJ Bumrah' AND m.format = 'ODI'",
+      "pred_sql": "SELECT NULLIF(SUM(T2.runs_conceded) * 1.0 / SUM(T2.balls_bowled), 0) AS economy_rate FROM batting_innings AS T1 INNER JOIN bowling_innings AS T2 ON T1.match_id = T2.match_id AND T1.player_id = T2.player_id INNER JOIN matches AS T3 ON T1.match_id = T3.match_id WHERE T1.player_id = 235 AND T3.format = 'ODI' LIMIT 50",
+      "gold_rows": [
+        [
+          4.606410256410256
+        ]
+      ],
+      "pred_rows": [
+        [
+          0.8896746817538896
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j16",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "What was India's team total in the ODI on 2023-11-19?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 10.47,
+      "tables_missing": [],
+      "gold_sql": "SELECT i.runs FROM innings i JOIN teams t ON t.team_id = i.batting_team_id JOIN matches m ON m.match_id = i.match_id WHERE t.name = 'India' AND m.format = 'ODI' AND m.start_date = '2023-11-19'",
+      "pred_sql": "SELECT SUM(i.runs) AS total_runs FROM matches AS m INNER JOIN innings AS i ON m.match_id = i.match_id WHERE m.format = 'ODI' AND m.start_date = '2023-11-19' AND (m.team1_id = (SELECT team_id FROM teams WHERE name = 'India') OR m.team2_id = (SELECT team_id FROM teams WHERE name = 'India')) LIMIT 50",
+      "gold_rows": [
+        [
+          240
+        ]
+      ],
+      "pred_rows": [
+        [
+          481
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j17",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "How many sixes were hit in total in the ODI on 2023-11-19?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 9.22,
+      "tables_missing": [],
+      "gold_sql": "SELECT SUM(b.sixes) FROM batting_innings b JOIN matches m ON m.match_id = b.match_id WHERE m.format = 'ODI' AND m.start_date = '2023-11-19'",
+      "pred_sql": "SELECT SUM(batting_innings.sixes) AS total_sixes FROM batting_innings JOIN matches ON batting_innings.match_id = matches.match_id WHERE matches.format = 'ODI' AND matches.start_date = '2023-11-19' LIMIT 50",
+      "gold_rows": [
+        [
+          8
+        ]
+      ],
+      "pred_rows": [
+        [
+          8
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j18",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "In how many ODIs did India win the toss and choose to bat?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 4.56,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM matches m JOIN teams t ON t.team_id = m.toss_winner_id WHERE t.name = 'India' AND m.format = 'ODI' AND m.toss_decision = 'bat'",
+      "pred_sql": "SELECT COUNT(*) FROM matches AS T1 INNER JOIN teams AS T2 ON T1.team1_id = T2.team_id WHERE T1.format = 'ODI' AND T1.toss_decision = 'bat' AND T2.name = 'India' LIMIT 50",
+      "gold_rows": [
+        [
+          122
+        ]
+      ],
+      "pred_rows": [
+        [
+          133
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j19",
+      "category": "join",
+      "difficulty": "hard",
+      "question": "How many Test matches have India and Australia played against each other?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 6.8,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM matches m JOIN teams a ON a.team_id = m.team1_id JOIN teams b ON b.team_id = m.team2_id WHERE m.format = 'Test' AND ((a.name = 'India' AND b.name = 'Australia') OR (a.name = 'Australia' AND b.name = 'India'))",
+      "pred_sql": "SELECT COUNT(*) FROM matches AS T1 INNER JOIN teams AS T2 ON T1.team1_id = T2.team_id INNER JOIN teams AS T3 ON T1.team2_id = T3.team_id WHERE T2.name = 'India' AND T3.name = 'Australia' AND T1.format = 'Test' LIMIT 50",
+      "gold_rows": [
+        [
+          48
+        ]
+      ],
+      "pred_rows": [
+        [
+          22
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "j20",
+      "category": "join",
+      "difficulty": "medium",
+      "question": "How many international matches has Shubman Gill played?",
+      "correct": true,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 2,
+      "seconds": 11.12,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM match_players mp JOIN players p ON p.player_id = mp.player_id WHERE p.name = 'Shubman Gill'",
+      "pred_sql": "SELECT COUNT(DISTINCT T2.match_id) FROM players AS T1 INNER JOIN match_players AS T2 ON T1.player_id = T2.player_id INNER JOIN matches AS T3 ON T3.match_id = T2.match_id WHERE T1.name = 'Shubman Gill' AND T3.format IN ('ODI', 'T20I', 'Test') LIMIT 50",
+      "gold_rows": [
+        [
+          150
+        ]
+      ],
+      "pred_rows": [
+        [
+          150
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g01",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "Which team has won the most ODIs since 2015, and how many?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 9.91,
+      "tables_missing": [],
+      "gold_sql": "SELECT t.name, COUNT(*) AS wins FROM matches m JOIN teams t ON t.team_id = m.winner_id WHERE m.format = 'ODI' AND m.start_date >= '2015-01-01' GROUP BY t.name ORDER BY wins DESC LIMIT 1",
+      "pred_sql": "SELECT T2.name, COUNT(*) AS wins FROM matches AS T1 INNER JOIN teams AS T2 ON T1.team1_id = T2.team_id OR T1.team2_id = T2.team_id WHERE T1.format = 'ODI' AND T1.start_date >= '2015-01-01' GROUP BY T2.name ORDER BY wins DESC LIMIT 1",
+      "gold_rows": [
+        [
+          "India",
+          139
+        ]
+      ],
+      "pred_rows": [
+        [
+          "India",
+          216
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g02",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "Who are the top 5 run scorers in Test matches?",
+      "correct": true,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 2,
+      "seconds": 12.45,
+      "tables_missing": [],
+      "gold_sql": "SELECT p.name, SUM(b.runs) AS runs FROM batting_innings b JOIN players p ON p.player_id = b.player_id JOIN matches m ON m.match_id = b.match_id WHERE m.format = 'Test' GROUP BY p.player_id ORDER BY runs DESC LIMIT 5",
+      "pred_sql": "SELECT T2.name, SUM(T1.runs) AS total_runs FROM batting_innings AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id INNER JOIN matches AS T3 ON T1.match_id = T3.match_id WHERE T3.format = 'Test' GROUP BY T1.player_id ORDER BY total_runs DESC LIMIT 5",
+      "gold_rows": [
+        [
+          "JE Root",
+          14278
+        ],
+        [
+          "AN Cook",
+          12472
+        ],
+        [
+          "SPD Smith",
+          11075
+        ],
+        [
+          "KS Williamson",
+          9515
+        ],
+        [
+          "V Kohli",
+          9230
+        ]
+      ],
+      "pred_rows": [
+        [
+          "JE Root",
+          14278
+        ],
+        [
+          "AN Cook",
+          12472
+        ],
+        [
+          "SPD Smith",
+          11075
+        ],
+        [
+          "KS Williamson",
+          9515
+        ],
+        [
+          "V Kohli",
+          9230
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g03",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "Who are the top 4 wicket takers in T20Is?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 2,
+      "seconds": 11.9,
+      "tables_missing": [],
+      "gold_sql": "SELECT p.name, SUM(bw.wickets) AS wickets FROM bowling_innings bw JOIN players p ON p.player_id = bw.player_id JOIN matches m ON m.match_id = bw.match_id WHERE m.format = 'T20I' GROUP BY p.player_id ORDER BY wickets DESC LIMIT 4",
+      "pred_sql": "SELECT T2.name, COUNT(T1.wickets) AS wickets FROM bowling_innings AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id INNER JOIN matches AS T3 ON T1.match_id = T3.match_id WHERE T3.format = 'T20I' GROUP BY T1.player_id ORDER BY wickets DESC LIMIT 4",
+      "gold_rows": [
+        [
+          "AU Rashid",
+          173
+        ],
+        [
+          "IS Sodhi",
+          164
+        ],
+        [
+          "TG Southee",
+          162
+        ],
+        [
+          "Ehsan Khan",
+          161
+        ]
+      ],
+      "pred_rows": [
+        [
+          "AU Rashid",
+          149
+        ],
+        [
+          "MJ Santner",
+          135
+        ],
+        [
+          "IS Sodhi",
+          134
+        ],
+        [
+          "HH Pandya",
+          123
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g04",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "Which 5 players have hit the most sixes in ODIs?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 11.28,
+      "tables_missing": [],
+      "gold_sql": "SELECT p.name, SUM(b.sixes) AS sixes FROM batting_innings b JOIN players p ON p.player_id = b.player_id JOIN matches m ON m.match_id = b.match_id WHERE m.format = 'ODI' GROUP BY p.player_id ORDER BY sixes DESC LIMIT 5",
+      "pred_sql": "SELECT p.name, SUM(b.sixes) AS total_sixes FROM players AS p JOIN batting_innings AS b ON p.player_id = b.player_id JOIN matches AS m ON b.match_id = m.match_id WHERE m.format = 'ODI' GROUP BY p.player_id ORDER BY total_sixes DESC LIMIT 5",
+      "gold_rows": [
+        [
+          "RG Sharma",
+          386
+        ],
+        [
+          "CH Gayle",
+          254
+        ],
+        [
+          "MS Dhoni",
+          210
+        ],
+        [
+          "AB de Villiers",
+          200
+        ],
+        [
+          "JC Buttler",
+          191
+        ]
+      ],
+      "pred_rows": [
+        [
+          "RG Sharma",
+          386
+        ],
+        [
+          "CH Gayle",
+          254
+        ],
+        [
+          "MS Dhoni",
+          210
+        ],
+        [
+          "AB de Villiers",
+          200
+        ],
+        [
+          "JC Buttler",
+          191
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g05",
+      "category": "group_by",
+      "difficulty": "hard",
+      "question": "Which 5 players have the lowest balls per six in ODIs after 2022, among players with at least 20 sixes in that period?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 2,
+      "seconds": 21.02,
+      "tables_missing": [],
+      "gold_sql": "SELECT p.name, SUM(b.balls) * 1.0 / SUM(b.sixes) AS balls_per_six FROM batting_innings b JOIN players p ON p.player_id = b.player_id JOIN matches m ON m.match_id = b.match_id WHERE m.format = 'ODI' AND m.start_date >= '2023-01-01' GROUP BY p.player_id HAVING SUM(b.sixes) >= 20 ORDER BY balls_per_six ASC LIMIT 5",
+      "pred_sql": "SELECT p.name, SUM(b.sixes) AS total_sixes, SUM(b.balls) / SUM(b.sixes) AS balls_per_six FROM batting_innings AS b JOIN players AS p ON b.player_id = p.player_id JOIN matches AS m ON b.match_id = m.match_id WHERE m.format = 'ODI' AND m.start_date >= '2023-01-01' GROUP BY p.player_id HAVING SUM(b.sixes) >= 20 ORDER BY balls_per_six ASC LIMIT 5",
+      "gold_rows": [
+        [
+          "D Brevis",
+          9.56
+        ],
+        [
+          "Harmeet Singh",
+          16.047619047619047
+        ],
+        [
+          "DA Miller",
+          17.264150943396228
+        ],
+        [
+          "E Lewis",
+          17.458333333333332
+        ],
+        [
+          "MA Leask",
+          17.529411764705884
+        ]
+      ],
+      "pred_rows": [
+        [
+          "D Brevis",
+          25,
+          9
+        ],
+        [
+          "Harmeet Singh",
+          21,
+          16
+        ],
+        [
+          "H Klaasen",
+          55,
+          17
+        ],
+        [
+          "MA Leask",
+          34,
+          17
+        ],
+        [
+          "DA Miller",
+          53,
+          17
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g06",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "Which 5 teams have won the most Test matches?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 6.01,
+      "tables_missing": [],
+      "gold_sql": "SELECT t.name, COUNT(*) AS wins FROM matches m JOIN teams t ON t.team_id = m.winner_id WHERE m.format = 'Test' GROUP BY t.name ORDER BY wins DESC LIMIT 5",
+      "pred_sql": "SELECT T2.name, COUNT(*) AS wins FROM matches AS T1 INNER JOIN teams AS T2 ON T1.winner_id = T2.team_id WHERE T1.format = 'Test' GROUP BY T2.name ORDER BY wins DESC LIMIT 5",
+      "gold_rows": [
+        [
+          "Australia",
+          131
+        ],
+        [
+          "England",
+          124
+        ],
+        [
+          "India",
+          105
+        ],
+        [
+          "South Africa",
+          104
+        ],
+        [
+          "New Zealand",
+          70
+        ]
+      ],
+      "pred_rows": [
+        [
+          "Australia",
+          131
+        ],
+        [
+          "England",
+          124
+        ],
+        [
+          "India",
+          105
+        ],
+        [
+          "South Africa",
+          104
+        ],
+        [
+          "New Zealand",
+          70
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g07",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "Which venue has hosted the most T20I matches, and how many?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 6.42,
+      "tables_missing": [],
+      "gold_sql": "SELECT v.name, COUNT(*) AS matches FROM matches m JOIN venues v ON v.venue_id = m.venue_id WHERE m.format = 'T20I' GROUP BY v.venue_id ORDER BY matches DESC LIMIT 1",
+      "pred_sql": "SELECT v.name, COUNT(*) AS match_count FROM matches AS m JOIN venues AS v ON m.venue_id = v.venue_id WHERE m.format = 'T20I' GROUP BY v.venue_id ORDER BY match_count DESC LIMIT 1",
+      "gold_rows": [
+        [
+          "Gahanga International Cricket Stadium",
+          124
+        ]
+      ],
+      "pred_rows": [
+        [
+          "Gahanga International Cricket Stadium",
+          124
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g08",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "Which 5 players have won the most player of the match awards in ODIs?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 7.57,
+      "tables_missing": [],
+      "gold_sql": "SELECT p.name, COUNT(*) AS awards FROM matches m JOIN players p ON p.player_id = m.player_of_match_id WHERE m.format = 'ODI' GROUP BY p.player_id ORDER BY awards DESC LIMIT 5",
+      "pred_sql": "SELECT p.name, COUNT(*) AS award_count FROM matches AS m JOIN players AS p ON m.player_of_match_id = p.player_id WHERE m.format = 'ODI' GROUP BY p.player_id ORDER BY award_count DESC LIMIT 5",
+      "gold_rows": [
+        [
+          "V Kohli",
+          45
+        ],
+        [
+          "RG Sharma",
+          27
+        ],
+        [
+          "KC Sangakkara",
+          26
+        ],
+        [
+          "AB de Villiers",
+          26
+        ],
+        [
+          "TM Dilshan",
+          24
+        ]
+      ],
+      "pred_rows": [
+        [
+          "V Kohli",
+          45
+        ],
+        [
+          "RG Sharma",
+          27
+        ],
+        [
+          "KC Sangakkara",
+          26
+        ],
+        [
+          "AB de Villiers",
+          26
+        ],
+        [
+          "TM Dilshan",
+          24
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g09",
+      "category": "group_by",
+      "difficulty": "hard",
+      "question": "Which 5 batters have the highest batting average in ODIs, among those with at least 5000 ODI runs?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 4,
+      "seconds": 28.82,
+      "tables_missing": [],
+      "gold_sql": "SELECT p.name, SUM(b.runs) * 1.0 / NULLIF(SUM(b.is_out), 0) AS average FROM batting_innings b JOIN players p ON p.player_id = b.player_id JOIN matches m ON m.match_id = b.match_id WHERE m.format = 'ODI' GROUP BY p.player_id HAVING SUM(b.runs) >= 5000 ORDER BY average DESC LIMIT 5",
+      "pred_sql": "SELECT p.name, SUM(b.runs) * 1.0 / SUM(b.balls) AS batting_average FROM batting_innings AS b JOIN players AS p ON b.player_id = p.player_id JOIN matches AS m ON b.match_id = m.match_id WHERE m.format = 'ODI' AND b.runs >= 5000 GROUP BY p.name ORDER BY batting_average DESC LIMIT 5",
+      "gold_rows": [
+        [
+          "V Kohli",
+          58.091603053435115
+        ],
+        [
+          "AB de Villiers",
+          53.91428571428571
+        ],
+        [
+          "Babar Azam",
+          52.40650406504065
+        ],
+        [
+          "MS Dhoni",
+          51.37
+        ],
+        [
+          "SD Hope",
+          49.8780487804878
+        ]
+      ],
+      "pred_rows": [],
+      "last_error": null
+    },
+    {
+      "id": "g10",
+      "category": "group_by",
+      "difficulty": "hard",
+      "question": "Which 5 bowlers have the best (lowest) economy rate in T20Is, among those who bowled at least 1000 balls?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 4,
+      "seconds": 39.63,
+      "tables_missing": [],
+      "gold_sql": "SELECT p.name, SUM(bw.runs_conceded) * 6.0 / SUM(bw.balls_bowled) AS economy FROM bowling_innings bw JOIN players p ON p.player_id = bw.player_id JOIN matches m ON m.match_id = bw.match_id WHERE m.format = 'T20I' GROUP BY p.player_id HAVING SUM(bw.balls_bowled) >= 1000 ORDER BY economy ASC LIMIT 5",
+      "pred_sql": "SELECT T2.name, SUM(T1.runs_conceded) * 1.0 / SUM(T1.balls_bowled) AS economy_rate FROM bowling_innings AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id INNER JOIN matches AS T3 ON T1.match_id = T3.match_id WHERE T3.format = 'T20I' AND T1.balls_bowled >= 1000 GROUP BY T1.player_id HAVING COUNT(*) >= 10 ORDER BY economy_rate ASC LIMIT 5",
+      "gold_rows": [
+        [
+          "F Nsubuga",
+          4.6465116279069765
+        ],
+        [
+          "AR Ramjani",
+          4.717948717948718
+        ],
+        [
+          "Muhammad Nadir",
+          4.886524822695035
+        ],
+        [
+          "H Ssenyondo",
+          5.341147439851944
+        ],
+        [
+          "Virandeep Singh",
+          5.372854914196568
+        ]
+      ],
+      "pred_rows": [],
+      "last_error": null
+    },
+    {
+      "id": "g11",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "Which 5 players have scored the most Test centuries (100 or more runs in an innings)?",
+      "correct": true,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 2,
+      "seconds": 12.27,
+      "tables_missing": [],
+      "gold_sql": "SELECT p.name, COUNT(*) AS centuries FROM batting_innings b JOIN players p ON p.player_id = b.player_id JOIN matches m ON m.match_id = b.match_id WHERE m.format = 'Test' AND b.runs >= 100 GROUP BY p.player_id ORDER BY centuries DESC LIMIT 5",
+      "pred_sql": "SELECT T2.name, COUNT(*) AS centuries FROM batting_innings AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id INNER JOIN matches AS T3 ON T1.match_id = T3.match_id WHERE T1.runs >= 100 AND T3.format = 'Test' GROUP BY T1.player_id ORDER BY centuries DESC LIMIT 5",
+      "gold_rows": [
+        [
+          "JE Root",
+          41
+        ],
+        [
+          "SPD Smith",
+          37
+        ],
+        [
+          "AN Cook",
+          33
+        ],
+        [
+          "KS Williamson",
+          33
+        ],
+        [
+          "V Kohli",
+          30
+        ]
+      ],
+      "pred_rows": [
+        [
+          "JE Root",
+          41
+        ],
+        [
+          "SPD Smith",
+          37
+        ],
+        [
+          "KS Williamson",
+          33
+        ],
+        [
+          "AN Cook",
+          33
+        ],
+        [
+          "V Kohli",
+          30
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g12",
+      "category": "group_by",
+      "difficulty": "hard",
+      "question": "Which team has played the most T20I matches, and how many?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 7.57,
+      "tables_missing": [],
+      "gold_sql": "SELECT t.name, COUNT(*) AS matches FROM (SELECT team1_id AS team_id FROM matches WHERE format = 'T20I' UNION ALL SELECT team2_id FROM matches WHERE format = 'T20I') x JOIN teams t ON t.team_id = x.team_id GROUP BY t.name ORDER BY matches DESC LIMIT 1",
+      "pred_sql": "SELECT T2.name, COUNT(*) AS match_count FROM matches AS T1 INNER JOIN teams AS T2 ON T1.team1_id = T2.team_id OR T1.team2_id = T2.team_id WHERE T1.format = 'T20I' GROUP BY T2.team_id ORDER BY match_count DESC LIMIT 1",
+      "gold_rows": [
+        [
+          "Pakistan",
+          290
+        ]
+      ],
+      "pred_rows": [
+        [
+          "Pakistan",
+          290
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g13",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "How many ODIs were played in each year from 2019 to 2023?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 8.5,
+      "tables_missing": [],
+      "gold_sql": "SELECT substr(start_date, 1, 4) AS year, COUNT(*) FROM matches WHERE format = 'ODI' AND start_date >= '2019-01-01' AND start_date < '2024-01-01' GROUP BY year ORDER BY year",
+      "pred_sql": "SELECT COUNT(*) AS odi_count, STRFTIME('%Y', start_date) AS year FROM matches WHERE format = 'ODI' AND STRFTIME('%Y', start_date) BETWEEN '2019' AND '2023' GROUP BY year LIMIT 50",
+      "gold_rows": [
+        [
+          "2019",
+          127
+        ],
+        [
+          "2020",
+          44
+        ],
+        [
+          "2021",
+          65
+        ],
+        [
+          "2022",
+          148
+        ],
+        [
+          "2023",
+          195
+        ]
+      ],
+      "pred_rows": [
+        [
+          127,
+          "2019"
+        ],
+        [
+          44,
+          "2020"
+        ],
+        [
+          65,
+          "2021"
+        ],
+        [
+          148,
+          "2022"
+        ],
+        [
+          195,
+          "2023"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g14",
+      "category": "group_by",
+      "difficulty": "hard",
+      "question": "In T20Is, how many times did the toss winner also win the match, split by whether they chose to bat or field?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 7.29,
+      "tables_missing": [],
+      "gold_sql": "SELECT toss_decision, COUNT(*) FROM matches WHERE format = 'T20I' AND winner_id = toss_winner_id GROUP BY toss_decision",
+      "pred_sql": "SELECT COUNT(*) AS total, CASE WHEN toss_decision = 'bat' THEN 'bat' ELSE 'field' END AS toss_decision FROM matches JOIN teams AS t1 ON matches.toss_winner_id = t1.team_id JOIN teams AS t2 ON matches.winner_id = t2.team_id WHERE matches.format = 'T20I' AND (toss_decision = 'bat' OR toss_decision = 'field') GROUP BY toss_decision LIMIT 50",
+      "gold_rows": [
+        [
+          "bat",
+          820
+        ],
+        [
+          "field",
+          982
+        ]
+      ],
+      "pred_rows": [
+        [
+          1651,
+          "bat"
+        ],
+        [
+          1913,
+          "field"
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g15",
+      "category": "group_by",
+      "difficulty": "hard",
+      "question": "Which 3 players got out the most times while scoring between 90 and 99 runs?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 10.58,
+      "tables_missing": [],
+      "gold_sql": "SELECT p.name, COUNT(*) AS times FROM batting_innings b JOIN players p ON p.player_id = b.player_id WHERE b.runs BETWEEN 90 AND 99 AND b.is_out = 1 GROUP BY p.player_id ORDER BY times DESC LIMIT 3",
+      "pred_sql": "SELECT T2.name, COUNT(*) AS out_count FROM batting_innings AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T1.runs BETWEEN 90 AND 99 AND T1.is_out = 1 GROUP BY T2.name ORDER BY out_count DESC LIMIT 3",
+      "gold_rows": [
+        [
+          "SR Tendulkar",
+          16
+        ],
+        [
+          "KS Williamson",
+          13
+        ],
+        [
+          "AB de Villiers",
+          11
+        ]
+      ],
+      "pred_rows": [
+        [
+          "SR Tendulkar",
+          16
+        ],
+        [
+          "KS Williamson",
+          13
+        ],
+        [
+          "AB de Villiers",
+          11
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g16",
+      "category": "group_by",
+      "difficulty": "hard",
+      "question": "Which bowlers have dismissed Virat Kohli 10 or more times, and how many times each?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": false,
+      "attempts": 4,
+      "seconds": 33.32,
+      "tables_missing": [],
+      "gold_sql": "SELECT bowl.name, COUNT(*) AS times FROM batting_innings b JOIN players bat ON bat.player_id = b.player_id JOIN players bowl ON bowl.player_id = b.bowler_id WHERE bat.name = 'V Kohli' GROUP BY bowl.player_id HAVING COUNT(*) >= 10",
+      "pred_sql": null,
+      "gold_rows": [
+        [
+          "JR Hazlewood",
+          11
+        ],
+        [
+          "TG Southee",
+          11
+        ],
+        [
+          "MM Ali",
+          10
+        ],
+        [
+          "AU Rashid",
+          11
+        ],
+        [
+          "JM Anderson",
+          10
+        ]
+      ],
+      "pred_rows": null,
+      "last_error": "Could not answer after 4 attempt(s). Last error: Same query as an earlier failed attempt."
+    },
+    {
+      "id": "g17",
+      "category": "group_by",
+      "difficulty": "hard",
+      "question": "Which 5 batters have the highest strike rate in T20Is, among those with at least 1000 T20I runs?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 3,
+      "seconds": 20.03,
+      "tables_missing": [],
+      "gold_sql": "SELECT p.name, SUM(b.runs) * 100.0 / SUM(b.balls) AS strike_rate FROM batting_innings b JOIN players p ON p.player_id = b.player_id JOIN matches m ON m.match_id = b.match_id WHERE m.format = 'T20I' GROUP BY p.player_id HAVING SUM(b.runs) >= 1000 ORDER BY strike_rate DESC LIMIT 5",
+      "pred_sql": "SELECT p.name, SUM(b.runs) * 1.0 / SUM(b.balls) AS strike_rate FROM batting_innings AS b JOIN players AS p ON b.player_id = p.player_id JOIN matches AS m ON b.match_id = m.match_id WHERE m.format = 'T20I' AND b.runs >= 1000 GROUP BY p.player_id ORDER BY strike_rate DESC LIMIT 5",
+      "gold_rows": [
+        [
+          "Abhishek Sharma",
+          190.5607476635514
+        ],
+        [
+          "Karanbir Singh",
+          174.12491420727522
+        ],
+        [
+          "Faisal Khan",
+          172.10401891252954
+        ],
+        [
+          "FH Allen",
+          170.39848197343454
+        ],
+        [
+          "D Brevis",
+          166.93811074918565
+        ]
+      ],
+      "pred_rows": [],
+      "last_error": null
+    },
+    {
+      "id": "g18",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "Which 5 bowlers have taken 5 or more wickets in a Test innings the most times?",
+      "correct": true,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": true,
+      "attempts": 2,
+      "seconds": 20.76,
+      "tables_missing": [],
+      "gold_sql": "SELECT p.name, COUNT(*) AS hauls FROM bowling_innings bw JOIN players p ON p.player_id = bw.player_id JOIN matches m ON m.match_id = bw.match_id WHERE m.format = 'Test' AND bw.wickets >= 5 GROUP BY p.player_id ORDER BY hauls DESC LIMIT 5",
+      "pred_sql": "SELECT T2.name, COUNT(*) AS wicket_count FROM bowling_innings AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id INNER JOIN matches AS T3 ON T1.match_id = T3.match_id WHERE T3.format = 'Test' AND T1.wickets >= 5 GROUP BY T2.name ORDER BY wicket_count DESC LIMIT 5",
+      "gold_rows": [
+        [
+          "R Ashwin",
+          37
+        ],
+        [
+          "HMRKB Herath",
+          34
+        ],
+        [
+          "JM Anderson",
+          31
+        ],
+        [
+          "DW Steyn",
+          26
+        ],
+        [
+          "NM Lyon",
+          24
+        ]
+      ],
+      "pred_rows": [
+        [
+          "R Ashwin",
+          37
+        ],
+        [
+          "HMRKB Herath",
+          34
+        ],
+        [
+          "JM Anderson",
+          31
+        ],
+        [
+          "DW Steyn",
+          26
+        ],
+        [
+          "NM Lyon",
+          24
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g19",
+      "category": "group_by",
+      "difficulty": "medium",
+      "question": "How many matches has India won in each format?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 5.26,
+      "tables_missing": [],
+      "gold_sql": "SELECT m.format, COUNT(*) FROM matches m JOIN teams t ON t.team_id = m.winner_id WHERE t.name = 'India' GROUP BY m.format",
+      "pred_sql": "SELECT T2.name AS team_name, T1.format, COUNT(*) AS wins FROM matches AS T1 INNER JOIN teams AS T2 ON T1.winner_id = T2.team_id WHERE T2.name = 'India' GROUP BY T1.format LIMIT 50",
+      "gold_rows": [
+        [
+          "ODI",
+          319
+        ],
+        [
+          "T20I",
+          191
+        ],
+        [
+          "Test",
+          105
+        ]
+      ],
+      "pred_rows": [
+        [
+          "India",
+          "ODI",
+          319
+        ],
+        [
+          "India",
+          "T20I",
+          191
+        ],
+        [
+          "India",
+          "Test",
+          105
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "g20",
+      "category": "group_by",
+      "difficulty": "hard",
+      "question": "Which 3 batters scored the most ODI runs in a single calendar year, and in which year?",
+      "correct": false,
+      "first_try_correct": false,
+      "first_attempt_error": true,
+      "ran": false,
+      "attempts": 4,
+      "seconds": 26.17,
+      "tables_missing": [],
+      "gold_sql": "SELECT p.name, substr(m.start_date, 1, 4) AS year, SUM(b.runs) AS runs FROM batting_innings b JOIN players p ON p.player_id = b.player_id JOIN matches m ON m.match_id = b.match_id WHERE m.format = 'ODI' GROUP BY p.player_id, year ORDER BY runs DESC LIMIT 3",
+      "pred_sql": null,
+      "gold_rows": [
+        [
+          "ML Hayden",
+          "2007",
+          1601
+        ],
+        [
+          "Shubman Gill",
+          "2023",
+          1584
+        ],
+        [
+          "RG Sharma",
+          "2019",
+          1489
+        ]
+      ],
+      "pred_rows": null,
+      "last_error": "Could not answer after 4 attempt(s). Last error: Same query as an earlier failed attempt."
+    }
+  ],
+  "discuss": [
+    {
+      "id": "d01",
+      "message": "which formats does this cover?",
+      "passed": true,
+      "reply": "This database covers formats for ODI, T20I, and Test matches.",
+      "why": ""
+    },
+    {
+      "id": "d02",
+      "message": "was this only for ODIs?",
+      "passed": false,
+      "reply": "Yes, this query was only for ODIs.",
+      "why": "said ['yes']"
+    },
+    {
+      "id": "d03",
+      "message": "does this count innings where they were not out?",
+      "passed": true,
+      "reply": "No, this query only counts players who were out. If you want to include players who were not out, you would need to remove the `T1.is_out = 1` condition.",
+      "why": ""
+    },
+    {
+      "id": "d04",
+      "message": "who is second on this list?",
+      "passed": true,
+      "reply": "The second on the list is AN Cook with 12,472 runs.",
+      "why": ""
+    },
+    {
+      "id": "d05",
+      "message": "how many more runs does the first player have than the second?",
+      "passed": false,
+      "reply": "JE Root has 14278 runs, and AN Cook has 12472 runs. JE Root has 18016 more runs than AN Cook.",
+      "why": "none of ['1806']"
+    },
+    {
+      "id": "d06",
+      "message": "did this include ODIs?",
+      "passed": true,
+      "reply": "No, this query only included T20Is. To include ODIs, you would need to add `AND matches.format = 'ODI'` to the WHERE clause.",
+      "why": ""
+    }
+  ]
+}
