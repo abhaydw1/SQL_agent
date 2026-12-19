@@ -1,0 +1,126 @@
+{
+  "model": "qwen-sql-spider",
+  "max_retries": 3,
+  "summary": {
+    "execution_accuracy": "3/3 (100%)",
+    "first_try_accuracy": "2/3 (67%)",
+    "first_attempt_error_rate": "0/3 (0%)",
+    "retry_recovery_rate": "-",
+    "ran_but_wrong": "0/3 (0%)",
+    "no_answer": "0/3 (0%)",
+    "needed_tables_sent": "3/3 (100%)",
+    "latency_s": {
+      "mean": 6.5,
+      "median": 6.9,
+      "p90": 8.4
+    },
+    "by_category": {
+      "single_table": "1/1 (100%)",
+      "join": "1/1 (100%)",
+      "group_by": "1/1 (100%)"
+    },
+    "by_difficulty": {
+      "easy": "2/2 (100%)",
+      "hard": "1/1 (100%)"
+    }
+  },
+  "questions": [
+    {
+      "id": "c_s01",
+      "category": "single_table",
+      "difficulty": "easy",
+      "question": "How many tracks are in the store?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 6.89,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM track",
+      "pred_sql": "SELECT COUNT(*) FROM track LIMIT 50",
+      "gold_rows": [
+        [
+          3503
+        ]
+      ],
+      "pred_rows": [
+        [
+          3503
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_j01",
+      "category": "join",
+      "difficulty": "easy",
+      "question": "How many albums does AC/DC have?",
+      "correct": true,
+      "first_try_correct": true,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 1,
+      "seconds": 4.33,
+      "tables_missing": [],
+      "gold_sql": "SELECT COUNT(*) FROM album a JOIN artist ar ON ar.artistid = a.artistid WHERE ar.name = 'AC/DC'",
+      "pred_sql": "SELECT COUNT(*) FROM album AS T1 JOIN artist AS T2 ON T1.artistid = T2.artistid WHERE T2.name = 'AC/DC' LIMIT 50",
+      "gold_rows": [
+        [
+          2
+        ]
+      ],
+      "pred_rows": [
+        [
+          2
+        ]
+      ],
+      "last_error": null
+    },
+    {
+      "id": "c_g10",
+      "category": "group_by",
+      "difficulty": "hard",
+      "question": "Which 3 albums have the most tracks?",
+      "correct": true,
+      "first_try_correct": false,
+      "first_attempt_error": false,
+      "ran": true,
+      "attempts": 2,
+      "seconds": 8.42,
+      "tables_missing": [],
+      "gold_sql": "SELECT a.title, COUNT(*) AS n FROM track t JOIN album a ON a.albumid = t.albumid GROUP BY a.albumid ORDER BY n DESC LIMIT 3",
+      "pred_sql": "SELECT T2.title, COUNT(*) FROM track AS T1 JOIN album AS T2 ON T1.albumid = T2.albumid GROUP BY T1.albumid ORDER BY COUNT(*) DESC LIMIT 3",
+      "gold_rows": [
+        [
+          "Greatest Hits",
+          57
+        ],
+        [
+          "Minha Historia",
+          34
+        ],
+        [
+          "Unplugged",
+          30
+        ]
+      ],
+      "pred_rows": [
+        [
+          "Greatest Hits",
+          57
+        ],
+        [
+          "Minha Historia",
+          34
+        ],
+        [
+          "Unplugged",
+          30
+        ]
+      ],
+      "last_error": null
+    }
+  ],
+  "discuss": []
+}

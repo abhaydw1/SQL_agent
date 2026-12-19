@@ -105,6 +105,22 @@ class SQLAgent:
         self.history.clear()
 
     # ------------------------------------------------------------------ hints
+    def missing_names(self, result: ExecutionResult, query_tables: list[str]) -> str | None:
+        """Answer is only ids (e.g. albumid 141)? Hint which table holds the name, with the JOIN."""
+        if not result.rows or any(isinstance(v, str) for v in result.rows[0]):
+            return None
+        tables = self.pruner.tables.values()
+        points_to = {c.lower(): ref for t in tables for c, ref, _ in t.foreign_keys}       # winner_id -> teams
+        points_to.update({t.primary_key.lower(): t.name for t in tables if t.primary_key})  # albumid -> album
+        tips = []
+        for col in result.columns:
+            target = points_to.get(col.lower())
+            label = target and next((x for x in self.pruner.tables[target].columns if x.lower() in ("name", "title")), None)
+            if label:
+                join = self.join_clause(query_tables, target) if target not in query_tables else None
+                tips.append(f"{col} is an id: also SELECT {target}.{label}" + (f" ({join})" if join else ""))
+        return ("The answer shows only ids. " + "; ".join(tips) + ". Keep the counts too.") if tips else None
+
     def join_clause(self, from_tables: list[str], target: str) -> str | None:
         """The exact JOIN that connects `target` to one of the query's tables, from the foreign keys."""
         for t in from_tables:
@@ -233,6 +249,7 @@ class SQLAgent:
         tried: set[str] = set()                 # normalised SQL already attempted
         fallback: tuple[str, ExecutionResult] | None = None   # an empty-but-valid result, kept just in case
 
+        asked_names = False                     # step 6 runs at most once
         repeats = 0                             # how often the model re-sent an already-failed query
         for number in range(1, config.MAX_RETRIES + 2):
             t0 = time.perf_counter()
@@ -286,6 +303,14 @@ class SQLAgent:
                 fallback = (check.sql, result)
                 record(sql, "empty", EMPTY_RESULT_FEEDBACK, reasoning)
                 failed.append((sql, EMPTY_RESULT_FEEDBACK))
+                continue
+
+            # 6. Only ids, no names (e.g. "albumid 141")? Ask once for the name; keep this answer as backup.
+            if not asked_names and number <= config.MAX_RETRIES and (names_hint := self.missing_names(result, check.tables)):
+                asked_names = True
+                fallback = (check.sql, result)
+                record(sql, "ids_only", names_hint, reasoning)
+                failed.append((sql, names_hint))
                 continue
 
             record(sql, "ok", None, reasoning)

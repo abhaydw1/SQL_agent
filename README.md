@@ -26,9 +26,10 @@ Execution accuracy: a question counts as correct when the agent's result matches
 | Model | Spider dev (held-out databases) | Chinook, uploaded as CSV, never seen while building (30 questions) |
 |---|---|---|
 | Qwen2.5-Coder-3B (base) | 64% | 67% (20/30) |
-| + QLoRA fine-tuned on Spider | **74%** | **77% (23/30)** |
+| + QLoRA fine-tuned on Spider | **74%** | **80% (24/30)** |
 
 - **Fine-tuning setup:** QLoRA (4-bit NF4, LoRA rank 16 on all projections, ~0.96% of weights trained), on prompts built by the agent's own pruner, including retry-with-error examples.
+- **Names check:** if an answer shows only ids (e.g. `albumid 141`), the agent asks the model once more for the matching name, with the exact JOIN to use. This took the Spider model from 23/30 to 24/30 (group-by questions 6 → 8).
 - **Hardware:** everything runs on a laptop GTX 1650 (4 GB VRAM).
 
 ## Quick start
