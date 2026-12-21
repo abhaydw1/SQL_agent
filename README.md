@@ -51,6 +51,20 @@ python -m src.evaluate --model qwen2.5-coder:3b                      # cricket b
 python -m src.evaluate --bench data/benchmark_chinook.json --db data/uploads/chinook.db
 ```
 
+REST API (FastAPI), for other programs:
+
+```bash
+uvicorn api:app --reload        # then open http://localhost:8000/docs
+```
+
+| Endpoint | What it does |
+|---|---|
+| `GET /health` | Checks that Ollama is running |
+| `POST /upload` | CSV / Excel files → a new database; returns its `db_id` |
+| `GET /schema/{db_id}` | Tables, columns and detected keys (`sample` = cricket DB) |
+| `POST /query` | `{"question": "...", "db_id": "sample", "session_id": "default"}` → SQL, rows, every attempt |
+| `POST /reset` | Clears a conversation's follow-up memory |
+
 To use the fine-tuned model:
 1. Run `notebooks/finetune_qwen_spider.ipynb` on Kaggle.
 2. Put the resulting `.gguf` file in `models/`.
@@ -63,6 +77,7 @@ cd models && ollama create qwen-sql-spider -f Modelfile.spider
 ## Project structure
 ```
 app.py                  Streamlit dashboard
+api.py                  FastAPI REST API
 src/
   agent_loop.py         SQLAgent: prune -> LLM -> validate -> run -> retry
   schema_pruner.py      picks relevant tables, resolves names

@@ -214,6 +214,9 @@ class SchemaPruner:
 
     def lookup_names(self, question: str) -> list[dict]:
         """Match capitalised names in the question to values in big name columns."""
+        # Text in quotes ('Let There Be Rock', "AC/DC") is an exact value the user typed: don't
+        # split it into words and guess. (?<!\w) skips apostrophes like Kohli's.
+        question = re.sub(r"(?<!\w)'[^']+'(?!\w)|\"[^\"]+\"", " ", question)
         found = []
         for phrase in capitalized_phrases(question):
             toks = [t.lower() for t in phrase]
@@ -229,17 +232,18 @@ class SchemaPruner:
                         key = (max(s for s, _ in scored), len(span))
                         if best is None or key > best[0]:
                             min_score = 1 if len(span) == 1 else 2
-                            values = [v for s, v in scored if s >= min_score]
+                            values = [(s, v) for s, v in scored if s >= min_score]
                             best = (key, table, col, values, " ".join(phrase[start:end + 1]))
             if not best:
                 continue
             _, table, col, values, said = best
-            ranked = sorted(((n, v, pk) for v in values[:15] for pk, n in self._popularity(table, col, v)),
-                            reverse=True)
+            # Exact matches first (score 3), then initials (2), then surname only (1); popularity breaks ties.
+            ranked = sorted(((score, n, v, pk) for score, v in sorted(values, reverse=True)[:15]
+                             for pk, n in self._popularity(table, col, v)), reverse=True)
             if ranked:
                 found.append(dict(table=table, column=col, said=said,
                                   pk_column=self.tables[table].primary_key,
-                                  candidates=[(v, pk, n) for n, v, pk in ranked[:3]]))
+                                  candidates=[(v, pk, n) for _, n, v, pk in ranked[:3]]))
         return found
 
     # ----------------------------------------------------------------- score
